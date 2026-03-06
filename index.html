@@ -88,44 +88,49 @@
 
         /* Header */
         header {
-            padding: 20px 0;
-            border-bottom: 1px solid #eee;
+            padding: var(--space-6) 0;
+            border-bottom: 1px solid var(--border);
         }
 
         .logo {
-            font-size: 1.25rem;
+            font-size: var(--font-size-xl);
             font-weight: 600;
             color: var(--primary-dark);
         }
 
         .tagline {
             display: inline-block;
-            margin-top: 6px;
-            padding: 4px 10px;
-            font-size: 0.85rem;
+            margin-top: var(--space-2);
+            padding: var(--space-1) var(--space-3);
+            font-size: var(--font-size-sm);
             color: var(--text);
             border: 1px solid var(--primary);
-            border-radius: 4px;
+            border-radius: var(--radius-sm);
         }
 
         /* Hero */
         .hero {
-            padding: 80px 0 60px;
+            padding: var(--space-20) 0 var(--space-16);
             text-align: center;
         }
 
         .hero h1 {
-            font-size: 2.5rem;
+            font-size: var(--font-size-4xl);
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: var(--space-6);
             color: var(--text);
+            line-height: 1.2;
         }
 
         .hero .subtitle {
-            font-size: 1.25rem;
+            font-size: var(--font-size-xl);
             color: var(--text-light);
             max-width: 600px;
-            margin: 0 auto 32px;
+            margin: 0 auto var(--space-2);
+        }
+
+        .hero .subtitle:last-of-type {
+            margin-bottom: var(--space-8);
         }
 
         .cta-button {
@@ -148,8 +153,8 @@
         }
 
         .cta-note {
-            margin-top: 12px;
-            font-size: 0.9rem;
+            margin-top: var(--space-3);
+            font-size: var(--font-size-sm);
             color: var(--text-light);
         }
 
@@ -157,35 +162,36 @@
             width: 150px;
             height: 150px;
             border-radius: 50%;
-            margin-bottom: 24px;
+            margin-bottom: var(--space-6);
             border: 4px solid var(--primary-light);
+            box-shadow: var(--shadow-md);
         }
 
         /* Problem Section */
         .problem {
-            padding: 60px 0;
+            padding: var(--space-16) 0;
             background: var(--gray-bg);
         }
 
         .section-title {
-            font-size: 1.75rem;
+            font-size: var(--font-size-3xl);
             font-weight: 600;
-            margin-bottom: 24px;
+            margin-bottom: var(--space-6);
             text-align: center;
         }
 
         .section-subtitle {
-            font-size: 1.1rem;
+            font-size: var(--font-size-lg);
             text-align: center;
             color: var(--text-light);
-            margin-top: -16px;
+            margin-top: calc(var(--space-4) * -1);
         }
 
         .problem-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
+            gap: var(--space-8);
+            margin-top: var(--space-10);
         }
 
         .problem-card {
@@ -204,25 +210,26 @@
         }
 
         .problem-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-3);
             color: var(--text);
         }
 
         .problem-card p {
             color: var(--text-light);
+            line-height: 1.5;
         }
 
         /* Solution Section */
         .solution {
-            padding: 60px 0;
+            padding: var(--space-16) 0;
         }
 
         .solution-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
+            gap: var(--space-8);
+            margin-top: var(--space-10);
         }
 
         .solution-card {
@@ -240,25 +247,27 @@
         }
 
         .solution-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-3);
             color: var(--primary-dark);
         }
 
         .solution-card p {
             color: var(--text-light);
+            line-height: 1.5;
         }
 
         /* Examples Section */
         .examples {
-            padding: 60px 0;
+            padding: var(--space-16) 0;
+            background: var(--gray-bg);
         }
 
         .examples-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
+            gap: var(--space-8);
+            margin-top: var(--space-10);
         }
 
         .example-card {
@@ -277,14 +286,15 @@
         }
 
         .example-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-3);
             color: var(--primary-dark);
         }
 
         .example-card p {
             color: var(--text-light);
-            margin-bottom: 16px;
+            margin-bottom: var(--space-4);
+            line-height: 1.5;
         }
 
         .example-link {
@@ -292,23 +302,24 @@
             color: var(--primary);
             font-weight: 600;
             text-decoration: none;
+            transition: color var(--transition-fast);
         }
 
         .example-link:hover {
+            color: var(--primary-dark);
             text-decoration: underline;
         }
 
         /* Why This Section */
         .why-this {
-            padding: 60px 0;
-            background: var(--gray-bg);
+            padding: var(--space-16) 0;
         }
 
         .why-this-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
+            gap: var(--space-8);
+            margin-top: var(--space-10);
         }
 
         .why-this-card {
@@ -327,65 +338,32 @@
         }
 
         .why-this-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-3);
             color: var(--primary-dark);
         }
 
         .why-this-card p {
             color: var(--text-light);
-        }
-
-        /* Why Me Section */
-        .why-me {
-            padding: 60px 0;
-            background: var(--gray-bg);
-        }
-
-        .why-me-content {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .why-me p {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            color: var(--text-light);
-        }
-
-        .credentials {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 24px;
-            justify-content: center;
-        }
-
-        .credential {
-            background: var(--white);
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: var(--text);
-            border: 1px solid #e2e8f0;
+            line-height: 1.5;
         }
 
         /* CTA Section */
         .cta-section {
-            padding: 80px 0;
+            padding: var(--space-20) 0;
             text-align: center;
             background: var(--primary);
             color: var(--white);
         }
 
         .cta-section h2 {
-            font-size: 2rem;
-            margin-bottom: 16px;
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-4);
         }
 
         .cta-section p {
-            font-size: 1.1rem;
-            margin-bottom: 32px;
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-8);
             opacity: 0.9;
         }
 
@@ -393,59 +371,72 @@
             display: inline-block;
             background: var(--white);
             color: var(--primary-dark);
-            padding: 16px 32px;
-            border-radius: 8px;
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-md);
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.2s;
+            font-size: var(--font-size-lg);
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
         }
 
         .cta-button-light:hover {
             transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
         }
 
         /* Footer */
         footer {
-            padding: 40px 0;
+            padding: var(--space-10) 0;
             text-align: center;
-            border-top: 1px solid #eee;
+            border-top: 1px solid var(--border);
         }
 
         footer p {
             color: var(--text-light);
-            font-size: 0.9rem;
+            font-size: var(--font-size-sm);
         }
 
         footer a {
             color: var(--primary);
             text-decoration: none;
+            transition: color var(--transition-fast);
         }
 
         footer a:hover {
+            color: var(--primary-dark);
             text-decoration: underline;
         }
 
         /* Responsive */
         @media (max-width: 640px) {
             .hero {
-                padding: 60px 0 40px;
+                padding: var(--space-16) 0 var(--space-10);
             }
 
             .hero h1 {
-                font-size: 1.75rem;
+                font-size: var(--font-size-2xl);
             }
 
             .hero .subtitle {
-                font-size: 1.1rem;
+                font-size: var(--font-size-base);
             }
 
             .section-title {
-                font-size: 1.5rem;
+                font-size: var(--font-size-xl);
             }
 
-            .solution-grid {
+            .problem-grid,
+            .solution-grid,
+            .examples-grid,
+            .why-this-grid {
                 grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
             }
         }
     </style>
