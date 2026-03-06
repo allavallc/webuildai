@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony D. | AI Tools for Small Business</title>
+    <meta name="description" content="I build AI tools for your business for free. No cost to build, small cost to use. No use, no cost.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color System */
+            --primary: #4a90a4;
+            --primary-dark: #3a7a8f;
+            --primary-light: #e8f4f8;
+            --text: #1e293b;
+            --text-light: #475569;
+            --white: #ffffff;
+            --gray-bg: #f8fafc;
+            --border: #e2e8f0;
+
+            /* Typography Scale */
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+
+            /* Spacing Scale (8pt grid) */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-normal: 200ms ease;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .tagline {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            color: var(--text);
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: var(--font-size-lg);
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cta-note {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 24px;
+            border: 4px solid var(--primary-light);
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 60px 0;
+            background: var(--gray-bg);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: -16px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: var(--white);
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .problem-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .problem-card p {
+            color: var(--text-light);
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 60px 0;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .solution-card {
+            background: var(--primary-light);
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .solution-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .solution-card p {
+            color: var(--text-light);
+        }
+
+        /* Examples Section */
+        .examples {
+            padding: 60px 0;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .example-card {
+            background: var(--white);
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .example-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .example-card p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .example-link {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .example-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Why This Section */
+        .why-this {
+            padding: 60px 0;
+            background: var(--gray-bg);
+        }
+
+        .why-this-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .why-this-card {
+            background: var(--white);
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .why-this-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .why-this-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .why-this-card p {
+            color: var(--text-light);
+        }
+
+        /* Why Me Section */
+        .why-me {
+            padding: 60px 0;
+            background: var(--gray-bg);
+        }
+
+        .why-me-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .why-me p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 24px;
+            justify-content: center;
+        }
+
+        .credential {
+            background: var(--white);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            text-align: center;
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .cta-button-light {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+
+        .cta-button-light:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        footer p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Tony D.</div>
+            <span class="tagline">Builder-Operator.</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <img src="cartoon-image.png" alt="Tony D." class="avatar">
+            <h1>I build AI tools for you and your business for free.</h1>
+            <p class="subtitle">No cost to build. Small cost to use. Clear pricing.</p>
+            <p class="subtitle">If you don't use it, you don't pay.</p>
+            <a href="#schedule" class="cta-button">Schedule a Free Call.</a>
+            <p class="cta-note">No fees, no commitment. Just brainstorming.</p>
+        </div>
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title">I Understand "The Problem"</h2>
+            <p class="section-subtitle">I come from a family with a small business&mdash;a cowboy boot store in East Texas.</p>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Big Upfront Costs</h3>
+                    <p>Most software wants thousands of dollars before you even know if it works.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Monthly Fees Add Up</h3>
+                    <p>Subscriptions pile on whether you use the tool or not.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Built for Big Companies</h3>
+                    <p>Most tools are designed for big companies, not small businesses like yours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="examples">
+        <div class="container">
+            <h2 class="section-title">Examples of Things I Can Build</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>Offbrd.com</h3>
+                    <p>AI HR tool for offboarding employees. Handles exit tasks, documentation, and compliance.</p>
+                    <a href="https://offbrd.com" target="_blank" class="example-link">Visit Offbrd.com</a>
+                </div>
+                <div class="example-card">
+                    <h3>Pre-Visit Assistant</h3>
+                    <p>AI asks customers the right questions before you show up. Perfect for plumbers, electricians, and contractors.</p>
+                </div>
+                <div class="example-card">
+                    <h3>Contract Proposal Generator</h3>
+                    <p>Fill in a few details, get a professional contract or proposal. Fast, accurate, and ready to send.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution">
+        <div class="container">
+            <h2 class="section-title">I Share the Risk</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <h3>We Discuss Ideas</h3>
+                    <p>Tell me what problem you're trying to solve. I'll listen and figure out if AI can help.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>If I Can, I Build It</h3>
+                    <p>If I can do it, I build it for free and tell you upfront the cost per use.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>No Commitments, No Risk</h3>
+                    <p>You only pay when you use it. I retain all development rights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-this">
+        <div class="container">
+            <h2 class="section-title">Why I Do This</h2>
+            <div class="why-this-grid">
+                <div class="why-this-card">
+                    <h3>Your Problem = Other People's Problem</h3>
+                    <p>If you have an issue, chances are others do too. I want to build things that scale.</p>
+                </div>
+                <div class="why-this-card">
+                    <h3>I Need to Believe In It</h3>
+                    <p>Before I build anything, I have to believe it's possible and actually useful. If it's not, I'll tell you.</p>
+                </div>
+                <div class="why-this-card">
+                    <h3>We Both Win</h3>
+                    <p>You get a tool that works. I get to solve a real problem that can help more people.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="schedule">
+        <div class="container">
+            <h2>Let's Talk</h2>
+            <p>Free discovery call. No commitment. Just tell me your idea and I'll tell you if I can help.</p>
+            <a href="#" class="cta-button-light" id="schedule-link">Schedule a Call</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Tony D. &bull; <a href="https://www.linkedin.com/in/anthonydefilippo/" target="_blank">LinkedIn</a></p>
+        </div>
+    </footer>
+</body>
+</html>
