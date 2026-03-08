@@ -11,7 +11,7 @@
 
 Hi {{FirstName}},
 
-I spent years at Accenture, Samsung, and Philips doing strategy and ops work. Decks, deliverables, client analyses - you know the drill.
+I spent years at Accenture, Samsung, and Philips doing strategy and management consulting work. Decks, deliverables, client analyses - you know the drill.
 
 Most of it took way longer than it should.
 
